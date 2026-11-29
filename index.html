@@ -209,12 +209,17 @@ header.kaca .nav{background:rgba(12,19,34,.72);border-color:var(--line);backdrop
 .penerbit h3{font-size:clamp(24px,2.6vw,32px)}
 .katalog{display:grid;gap:24px}
 .buku{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(24px,4vw,56px);background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:28px;padding:clamp(22px,3.5vw,40px)}
-.sampul{position:relative;aspect-ratio:3/4;border-radius:14px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.5);background:#10375C}
+.sampul{position:relative;aspect-ratio:2/3;border-radius:14px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.5);background:#10375C}
 .sampul img{width:100%;height:100%;object-fit:cover;display:block}
 .sampul.kosong-sampul{display:flex;flex-direction:column;justify-content:space-between;padding:24px;background:linear-gradient(160deg,#1f4a80,#10375C 55%,#0a1526)}
 .sampul.kosong-sampul b{font:600 clamp(22px,2.4vw,30px)/1.1 Oswald,sans-serif;text-transform:uppercase;color:#fff}
 .sampul.kosong-sampul span{font-size:13px;color:var(--gold);font-weight:600}
-.buku h3{font-size:clamp(26px,3vw,38px);margin-bottom:.2em}
+.buku h3{font-size:clamp(26px,3vw,38px);margin-bottom:.3em}
+.buku .seri{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.buku .seri span{font-size:12px;font-weight:600;letter-spacing:.04em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);color:#dfe4ee}
+.buku .seri span:first-child{background:var(--gold);border-color:var(--gold);color:#05080f}
+.buku .sinopsis{margin:0 0 .8em;max-width:62ch}
+
 .buku .sub{font-size:18px;color:#dfe4ee;margin-bottom:14px}
 .buku .penulis{color:var(--gold);font-weight:600;margin-bottom:20px}
 .buku dl.info{margin:0 0 20px}
@@ -573,7 +578,7 @@ footer .glow{position:absolute;left:50%;bottom:-260px;width:900px;height:500px;m
   <div class="wrap">
     <div class="kepala">
       <h2 class="rv">Publikasi</h2>
-      <p class="muted rv d1">Katalog buku terbitan PT Hasil Tanpa Batas.</p>
+      <p class="muted rv d1">Katalog buku terbitan PT Hasil Tanpa Batas. Seri <i>Behind the Dashboard</i> oleh Alda Rezma terdiri dari dua buku.</p>
     </div>
     <div class="penerbit rv">
       <div>
@@ -716,24 +721,55 @@ const DATA = {
   ],
   penerbit: {
     profil: 'Selain menjadi induk usaha, PT Hasil Tanpa Batas menerbitkan buku dan materi pembelajaran di bidang pemasaran digital, periklanan, dan pengembangan bisnis.',
-    email: ''               // email penerbit; kosong = tidak ditampilkan
+    email: '',              // email penerbit; kosong = tidak ditampilkan
+    nomorWaBuku: '+62 857-2812-3111'   // WhatsApp khusus pertanyaan buku
   },
   buku: [
     {
-      id: 'strategist-toolkit',
-      judul: 'Strategist Toolkit',
-      subjudul: 'Brand Marketplace: Scale Your ROI up to 10x',
-      penulis: 'Alda Rezma Dwi Cantika, S.I.Kom., CDMS',
+      id: 'the-cases',
+      seri: 'Behind the Dashboard · Buku 1',
+      judul: 'Behind the Dashboard',
+      subjudul: 'The Cases',
+      tagline: '100+ real study case TikTok Shop, Shopee & Meta dari 27 niche brand',
+      penulis: 'Alda Rezma',
+      kategori: 'Bisnis / Digital Marketing',
+      level: 'Advanced',
       tahun: '',            // tahun terbit, mis. '2026'
       format: '',           // mis. 'Buku cetak' atau 'E-book (PDF)'
       halaman: '',          // mis. '180 halaman'
-      ukuran: '',           // mis. '14 x 21 cm'
+      ukuran: '14 x 21 cm',
       isbn: 'Dalam proses pengajuan',
       harga: '',            // mis. 'Rp149.000'
-      sampul: '',           // nama file di folder img/buku, mis. 'img/buku/strategist-toolkit.jpg'
-      sinopsis: '',
-      isi: [],              // ringkasan isi / daftar bab, mis. ['Bab 1 ...', 'Bab 2 ...']
-      linkBeli: ''          // link pembelian/unduh; kosong = tombol pesan lewat WhatsApp
+      sampul: 'img/buku/the-cases.webp',
+      sinopsis: [
+        'Biasanya cerita study case kayak gini cuma kebuka di ruang meeting agency sama owner. Di buku ini aku buka semuanya. Aku nulis ini buat kamu yang iklannya udah jalan, tapi hasilnya gak sesuai harapan.',
+        'Semua case di sini kejadian beneran di toko yang aku dan tim pegang langsung. Aku ceritain dari apa yang owner kira lagi kejadian sampai ketemu masalah aslinya. Terus aku jelasin juga solusinya, plus cara mikir buat keluar dari masalah itu.'
+      ],
+      isi: ['114 study case dari toko yang dipegang langsung', '27 niche brand', '3 platform: TikTok Shop, Shopee, dan Meta'],
+      linkBeli: 'https://alda.tiktokstrategist2027.com/beli'   // link pembelian; kosong = tombol pesan lewat WhatsApp
+    },
+    {
+      id: 'the-playbook',
+      seri: 'Behind the Dashboard · Buku 2',
+      judul: 'Behind the Dashboard',
+      subjudul: 'The Playbook',
+      tagline: '28 tools cara mikir strategist di balik 100+ case itu',
+      penulis: 'Alda Rezma',
+      kategori: 'Bisnis / Digital Marketing',
+      level: 'Advanced',
+      tahun: '',
+      format: '',
+      halaman: '',
+      ukuran: '14 x 21 cm',
+      isbn: 'Dalam proses pengajuan',
+      harga: '',
+      sampul: 'img/buku/the-playbook.webp',
+      sinopsis: [
+        'Buku ini bukan buat yang baru mau belajar iklan. Aku gak bahas cara setting dari nol. Kalau kamu belum pernah jalanin iklan di TikTok Shop atau Shopee, mending mulai dari yang basic dulu. Aku nulis buku ini buat owner, advertiser, dan tim brand yang udah tiap hari pegang dashboard.',
+        'Tools di sini aku ambil dari cara aku dan tim Straight Up mikir di 114 case brand di Behind the Dashboard: The Cases, terus aku rapihin biar bisa kamu pakai sendiri. Tiap tool ada worksheet kosong buat diisi pakai angka toko kamu.'
+      ],
+      isi: ['28 tools strategist', '114 case acuan dari Buku 1 (The Cases)', 'Worksheet kosong di tiap tool untuk diisi dengan angka toko sendiri'],
+      linkBeli: 'https://alda.tiktokstrategist2027.com/beli'
     }
   ],
   daftarAcara: [
@@ -944,10 +980,12 @@ const trekG = $('#trekGrowth');
 });
 
 /* publikasi: profil penerbit + katalog buku */
+const WA_BUKU = normalWa(DATA.penerbit.nomorWaBuku || '');
+if (DATA.penerbit.nomorWaBuku && !WA_BUKU) console.error('[PT HTB] nomorWaBuku tidak valid:', DATA.penerbit.nomorWaBuku);
 $('#profilPenerbit').textContent = DATA.penerbit.profil;
 const dp = $('#dataPenerbit');
 const kantorPusat = DATA.kantor[0];
-[['Nama', 'PT Hasil Tanpa Batas'], ['Berdiri', '2025'], ['Alamat', kantorPusat.alamat], ['WhatsApp', DATA.nomorWaTampil], ['Email', DATA.penerbit.email], ['Website', 'hasiltanpabatas.com']].forEach(([k, v]) => {
+[['Nama', 'PT Hasil Tanpa Batas'], ['Berdiri', '2025'], ['Alamat', kantorPusat.alamat], ['WhatsApp', DATA.nomorWaTampil], ['WhatsApp buku', WA_BUKU ? DATA.penerbit.nomorWaBuku.trim() : ''], ['Email', DATA.penerbit.email], ['Website', 'hasiltanpabatas.com']].forEach(([k, v]) => {
   if (!v) return;
   const dt = document.createElement('dt'); dt.textContent = k;
   const dd = document.createElement('dd'); dd.textContent = v;
@@ -957,14 +995,16 @@ function isiAtauKosong(el, nilai, label) { if (nilai) el.textContent = nilai; el
 DATA.buku.forEach((bk) => {
   const a = document.createElement('article'); a.className = 'buku rv'; a.id = 'buku-' + bk.id;
   const sp = document.createElement('div'); sp.className = 'sampul';
-  if (bk.sampul) { const img = document.createElement('img'); img.src = bk.sampul; img.alt = 'Sampul buku ' + bk.judul; img.loading = 'lazy'; sp.appendChild(img); }
+  if (bk.sampul) { const img = document.createElement('img'); img.src = bk.sampul; img.alt = 'Sampul buku ' + bk.judul + ': ' + bk.subjudul; img.width = 600; img.height = 900; img.loading = 'lazy'; sp.appendChild(img); }
   else { sp.classList.add('kosong-sampul'); const b = document.createElement('b'); b.textContent = bk.judul; const s2 = document.createElement('span'); s2.textContent = bk.penulis; sp.append(b, s2); }
   const kn = document.createElement('div');
-  const h = document.createElement('h3'); h.textContent = bk.judul;
-  const sub = document.createElement('p'); sub.className = 'sub'; sub.textContent = bk.subjudul;
+  const atas = document.createElement('p'); atas.className = 'seri';
+  [bk.seri, bk.level].filter(Boolean).forEach((t) => { const c = document.createElement('span'); c.textContent = t; atas.appendChild(c); });
+  const h = document.createElement('h3'); h.textContent = bk.judul + ': ' + bk.subjudul;
+  const sub = document.createElement('p'); sub.className = 'sub'; sub.textContent = bk.tagline || '';
   const pn = document.createElement('p'); pn.className = 'penulis'; pn.textContent = 'Penulis: ' + bk.penulis;
   const dl = document.createElement('dl'); dl.className = 'info';
-  [['Penerbit', 'PT Hasil Tanpa Batas'], ['Tahun terbit', bk.tahun], ['Format', bk.format], ['Jumlah halaman', bk.halaman], ['Ukuran', bk.ukuran], ['ISBN', bk.isbn]].forEach(([k, v]) => {
+  [['Penerbit', 'PT Hasil Tanpa Batas'], ['Kategori', bk.kategori], ['Tahun terbit', bk.tahun], ['Format', bk.format], ['Jumlah halaman', bk.halaman], ['Ukuran', bk.ukuran], ['ISBN', bk.isbn]].forEach(([k, v]) => {
     if (!v) return;            // data kosong tidak ditampilkan
     const dt = document.createElement('dt'); dt.textContent = k;
     const dd = document.createElement('dd'); dd.textContent = v;
@@ -972,9 +1012,11 @@ DATA.buku.forEach((bk) => {
   });
   const bagian = [];
   if (bk.harga) { const hg = document.createElement('p'); hg.className = 'harga'; hg.textContent = bk.harga; bagian.push(hg); }
-  if (bk.sinopsis) {
+  const sinopsis = [].concat(bk.sinopsis || []).filter(Boolean);
+  if (sinopsis.length) {
     const h4a = document.createElement('h4'); h4a.textContent = 'Sinopsis';
-    const sin = document.createElement('p'); sin.className = 'muted'; sin.textContent = bk.sinopsis; bagian.push(h4a, sin);
+    bagian.push(h4a);
+    sinopsis.forEach((t) => { const sin = document.createElement('p'); sin.className = 'muted sinopsis'; sin.textContent = t; bagian.push(sin); });
   }
   if (bk.isi.length) {
     const h4b = document.createElement('h4'); h4b.textContent = 'Ringkasan isi';
@@ -982,14 +1024,17 @@ DATA.buku.forEach((bk) => {
     bk.isi.forEach((t) => { const li = document.createElement('li'); li.textContent = t; ol.appendChild(li); });
     bagian.push(h4b, ol);
   }
-  const kurang = ['harga', 'sinopsis', 'sampul'].filter((k) => !bk[k]).concat(bk.isi.length ? [] : ['isi']);
+  const kurang = ['harga', 'tahun', 'format', 'halaman', 'sampul'].filter((k) => !bk[k]).concat(sinopsis.length ? [] : ['sinopsis']).concat(bk.isi.length ? [] : ['isi']);
   if (kurang.length) console.warn('[PT HTB] Data buku "' + bk.judul + '" belum lengkap:', kurang.join(', '));
   const acts = document.createElement('div'); acts.className = 'acts';
-  const cta = document.createElement('a'); cta.className = 'btn btn-g'; cta.target = '_blank'; cta.rel = 'noopener';
-  if (bk.linkBeli) { cta.href = bk.linkBeli; cta.textContent = 'Beli buku'; }
-  else if (WA) { cta.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Halo PT Hasil Tanpa Batas, saya ingin memesan buku "' + bk.judul + ': ' + bk.subjudul + '".'); cta.textContent = 'Pesan lewat WhatsApp'; }
-  acts.appendChild(cta);
-  kn.append(h, sub, pn, dl, ...bagian, acts);
+  const judulLengkap = bk.judul + ': ' + bk.subjudul;
+  const waTanya = WA_BUKU || WA;
+  const tombol = (cls, href, teks) => { const x = document.createElement('a'); x.className = 'btn ' + cls; x.href = href; x.target = '_blank'; x.rel = 'noopener'; x.textContent = teks; return x; };
+  if (bk.linkBeli) acts.appendChild(tombol('btn-g', bk.linkBeli, 'Pesan buku'));
+  else if (waTanya) acts.appendChild(tombol('btn-g', 'https://wa.me/' + waTanya + '?text=' + encodeURIComponent('Halo, saya ingin memesan buku "' + judulLengkap + '".'), 'Pesan lewat WhatsApp'));
+  if (bk.linkBeli && waTanya) acts.appendChild(tombol('btn-o', 'https://wa.me/' + waTanya + '?text=' + encodeURIComponent('Halo, saya mau tanya tentang buku "' + judulLengkap + '".'), 'Tanya via WhatsApp'));
+  if (!acts.children.length) console.error('[PT HTB] Buku "' + judulLengkap + '" tidak punya tombol pesan: isi linkBeli atau nomor WhatsApp.');
+  kn.append(atas, h, sub, pn, dl, ...bagian, acts);
   a.append(sp, kn); $('#katalog').appendChild(a);
 });
 
