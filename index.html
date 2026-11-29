@@ -204,6 +204,25 @@ header.kaca .nav{background:rgba(12,19,34,.72);border-color:var(--line);backdrop
 .daftar-acara{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
 .daftar-acara li{padding:14px 0 14px 26px;border-top:1px solid var(--line);position:relative;font-size:15px}
 .daftar-acara li::before{content:"";position:absolute;left:4px;top:22px;width:8px;height:8px;border-radius:50%;background:var(--gold)}
+/* publikasi */
+.penerbit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);background:var(--panel);border:1px solid var(--line);border-radius:28px;padding:clamp(24px,3.5vw,40px);margin-bottom:24px}
+.penerbit h3{font-size:clamp(24px,2.6vw,32px)}
+.katalog{display:grid;gap:24px}
+.buku{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(24px,4vw,56px);background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:28px;padding:clamp(22px,3.5vw,40px)}
+.sampul{position:relative;aspect-ratio:3/4;border-radius:14px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.5);background:#10375C}
+.sampul img{width:100%;height:100%;object-fit:cover;display:block}
+.sampul.kosong-sampul{display:flex;flex-direction:column;justify-content:space-between;padding:24px;background:linear-gradient(160deg,#1f4a80,#10375C 55%,#0a1526)}
+.sampul.kosong-sampul b{font:600 clamp(22px,2.4vw,30px)/1.1 Oswald,sans-serif;text-transform:uppercase;color:#fff}
+.sampul.kosong-sampul span{font-size:13px;color:var(--gold);font-weight:600}
+.buku h3{font-size:clamp(26px,3vw,38px);margin-bottom:.2em}
+.buku .sub{font-size:18px;color:#dfe4ee;margin-bottom:14px}
+.buku .penulis{color:var(--gold);font-weight:600;margin-bottom:20px}
+.buku dl.info{margin:0 0 20px}
+.buku .harga{font-size:clamp(26px,2.8vw,34px);font-weight:700;letter-spacing:-.02em;margin:4px 0 20px}
+.buku h4{font-size:14px;font-weight:600;color:var(--muted);margin:22px 0 8px}
+.buku ol{margin:0;padding-left:20px;color:#dfe4ee}
+.buku ol li{padding:3px 0}
+.buku .acts{margin-top:24px}
 /* lightbox */
 .lb{position:fixed;inset:0;z-index:60;background:rgba(3,5,10,.9);backdrop-filter:blur(6px);display:grid;place-items:center;padding:24px}
 .lb[hidden]{display:none}
@@ -313,7 +332,7 @@ footer .glow{position:absolute;left:50%;bottom:-260px;width:900px;height:500px;m
 .gerak .rv{opacity:0;transform:translateY(32px);filter:blur(6px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1),filter .9s}
 .gerak .rv.in{opacity:1;transform:none;filter:none}
 .gerak .rv.d1{transition-delay:.1s}.gerak .rv.d2{transition-delay:.2s}.gerak .rv.d3{transition-delay:.3s}
-@media(max-width:900px){.tim-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.t-kartu{grid-column:span 2}.t-kartu.tegak{grid-column:span 1}.foto{position:relative;top:auto}.hasil-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mozaik{grid-template-columns:repeat(2,minmax(0,1fr))}.mozaik figure:nth-child(n){grid-column:span 1;grid-row:span 1}.mozaik figure:nth-child(1){grid-column:span 2}.daftar-acara{grid-template-columns:minmax(0,1fr)}.pendiri{grid-template-columns:minmax(0,1fr)}.foto{max-width:420px}.stat div{padding-right:20px;margin-right:20px}.kolom{grid-template-columns:repeat(2,minmax(0,1fr))}.pilar{grid-template-columns:minmax(0,1fr)}.pilar div{border-right:0;margin-right:0;border-bottom:1px solid var(--line);padding-bottom:20px}.hero-grid,.kontak-grid,.unit{grid-template-columns:minmax(0,1fr)}.mengapung{height:auto;display:grid;gap:12px}.kartu{position:relative;inset:auto;width:auto}.k1{width:auto}.angka{grid-template-columns:repeat(2,minmax(0,1fr))}.angka div:nth-child(2){border-right:0}.unit{position:relative;top:auto!important}}
+@media(max-width:900px){.penerbit,.buku{grid-template-columns:minmax(0,1fr)}.sampul{max-width:300px}.tim-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.t-kartu{grid-column:span 2}.t-kartu.tegak{grid-column:span 1}.foto{position:relative;top:auto}.hasil-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mozaik{grid-template-columns:repeat(2,minmax(0,1fr))}.mozaik figure:nth-child(n){grid-column:span 1;grid-row:span 1}.mozaik figure:nth-child(1){grid-column:span 2}.daftar-acara{grid-template-columns:minmax(0,1fr)}.pendiri{grid-template-columns:minmax(0,1fr)}.foto{max-width:420px}.stat div{padding-right:20px;margin-right:20px}.kolom{grid-template-columns:repeat(2,minmax(0,1fr))}.pilar{grid-template-columns:minmax(0,1fr)}.pilar div{border-right:0;margin-right:0;border-bottom:1px solid var(--line);padding-bottom:20px}.hero-grid,.kontak-grid,.unit{grid-template-columns:minmax(0,1fr)}.mengapung{height:auto;display:grid;gap:12px}.kartu{position:relative;inset:auto;width:auto}.k1{width:auto}.angka{grid-template-columns:repeat(2,minmax(0,1fr))}.angka div:nth-child(2){border-right:0}.unit{position:relative;top:auto!important}}
 @media(max-width:640px){.trek.foto-trek img{height:100%}.hasil-grid{grid-template-columns:minmax(0,1fr)}.mini{grid-template-columns:minmax(0,1fr)}.trek img{height:36px;margin-inline:20px}.edu li{grid-template-columns:minmax(0,1fr)}.edu .th{grid-row:auto}.kolom{grid-template-columns:minmax(0,1fr)}.links{order:3;width:100%}.links a{padding:10px 8px;font-size:13px}.nav{border-radius:24px}.nav>.btn{display:none}.alur,.dua,.dua-kolom{grid-template-columns:minmax(0,1fr)}.alur .rel{display:none}.stat{gap:24px}dl.info{grid-template-columns:minmax(0,1fr)}dl.info dd{margin-bottom:8px}.hero{padding-top:150px}.angka div{padding-right:12px;margin-right:12px}}
 </style>
 </head>
@@ -345,6 +364,7 @@ footer .glow{position:absolute;left:50%;bottom:-260px;width:900px;height:500px;m
       <a href="#unit-usaha">Unit usaha</a>
       <a href="#hasil">Hasil</a>
       <a href="#pendiri">Pendiri</a>
+      <a href="#publikasi">Publikasi</a>
       <a href="#kontak">Kontak</a>
     </div>
     <a class="btn btn-g" href="#kontak">Konsultasi</a>
@@ -548,6 +568,25 @@ footer .glow{position:absolute;left:50%;bottom:-260px;width:900px;height:500px;m
   <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
 </div>
 
+<!-- PUBLIKASI -->
+<section class="band" id="publikasi">
+  <div class="wrap">
+    <div class="kepala">
+      <h2 class="rv">Publikasi</h2>
+      <p class="muted rv d1">Katalog buku terbitan PT Hasil Tanpa Batas.</p>
+    </div>
+    <div class="penerbit rv">
+      <div>
+        <span class="chip"><i></i>Profil penerbit</span>
+        <h3>PT Hasil Tanpa Batas</h3>
+        <p class="muted" id="profilPenerbit"></p>
+      </div>
+      <dl class="info" id="dataPenerbit"></dl>
+    </div>
+    <div class="katalog" id="katalog"></div>
+  </div>
+</section>
+
 <!-- KONTAK -->
 <section class="band" id="kontak" style="position:relative;overflow:hidden">
   <div class="aurora" aria-hidden="true" style="bottom:-55%;opacity:.55"><span class="a1"></span><span class="a2"></span></div>
@@ -592,7 +631,7 @@ footer .glow{position:absolute;left:50%;bottom:-260px;width:900px;height:500px;m
       <a class="logo" href="#beranda" style="margin-bottom:16px"><svg aria-hidden="true"><use href="#mark"/></svg><span><b>PT. HASIL TANPA BATAS</b><small>est. 2025</small></span></a>
       <p class="muted" style="margin:0">Induk usaha dari Straight Up Digital dan CV Achieve Bersama.</p>
     </div>
-    <div><h4>Navigasi</h4><ul><li><a href="#tentang">Tentang</a></li><li><a href="#unit-usaha">Unit usaha</a></li><li><a href="#hasil">Hasil kampanye</a></li><li><a href="#pendiri">Pendiri</a></li><li><a href="#sertifikasi">Sertifikasi</a></li><li><a href="#tim">Tim</a></li><li><a href="#cara-kerja">Cara kerja</a></li><li><a href="#kontak">Kontak</a></li></ul></div>
+    <div><h4>Navigasi</h4><ul><li><a href="#tentang">Tentang</a></li><li><a href="#unit-usaha">Unit usaha</a></li><li><a href="#hasil">Hasil kampanye</a></li><li><a href="#pendiri">Pendiri</a></li><li><a href="#sertifikasi">Sertifikasi</a></li><li><a href="#tim">Tim</a></li><li><a href="#publikasi">Publikasi</a></li><li><a href="#cara-kerja">Cara kerja</a></li><li><a href="#kontak">Kontak</a></li></ul></div>
     <div><h4>Kantor</h4><ul id="kakiKantor"></ul></div>
     <div><h4>Hubungi kami</h4><ul id="kakiKontak"></ul></div>
   </div>
@@ -674,6 +713,28 @@ const DATA = {
     { gbr: 'g6', ket: 'Kebersamaan tim' },
     { gbr: 'g7', ket: 'Trip tim ke Kuala Lumpur' },
     { gbr: 'g8', ket: 'Di kantor Meta' }
+  ],
+  penerbit: {
+    profil: 'Selain menjadi induk usaha, PT Hasil Tanpa Batas menerbitkan buku dan materi pembelajaran di bidang pemasaran digital, periklanan, dan pengembangan bisnis.',
+    email: ''               // email penerbit; kosong = tidak ditampilkan
+  },
+  buku: [
+    {
+      id: 'strategist-toolkit',
+      judul: 'Strategist Toolkit',
+      subjudul: 'Brand Marketplace: Scale Your ROI up to 10x',
+      penulis: 'Alda Rezma Dwi Cantika, S.I.Kom., CDMS',
+      tahun: '',            // tahun terbit, mis. '2026'
+      format: '',           // mis. 'Buku cetak' atau 'E-book (PDF)'
+      halaman: '',          // mis. '180 halaman'
+      ukuran: '',           // mis. '14 x 21 cm'
+      isbn: 'Dalam proses pengajuan',
+      harga: '',            // mis. 'Rp149.000'
+      sampul: '',           // nama file di folder img/buku, mis. 'img/buku/strategist-toolkit.jpg'
+      sinopsis: '',
+      isi: [],              // ringkasan isi / daftar bab, mis. ['Bab 1 ...', 'Bab 2 ...']
+      linkBeli: ''          // link pembelian/unduh; kosong = tombol pesan lewat WhatsApp
+    }
   ],
   daftarAcara: [
     'Online mentoring bersama Orderonline.id (PT Ordivo Teknologi Indonesia)',
@@ -880,6 +941,56 @@ const trekG = $('#trekGrowth');
   const c = document.createElement('figcaption'); c.textContent = g.ket;
   if (i >= DATA.growth.length) f.setAttribute('aria-hidden', 'true');
   f.append(img, c); trekG.appendChild(f);
+});
+
+/* publikasi: profil penerbit + katalog buku */
+$('#profilPenerbit').textContent = DATA.penerbit.profil;
+const dp = $('#dataPenerbit');
+const kantorPusat = DATA.kantor[0];
+[['Nama', 'PT Hasil Tanpa Batas'], ['Berdiri', '2025'], ['Alamat', kantorPusat.alamat], ['WhatsApp', DATA.nomorWaTampil], ['Email', DATA.penerbit.email], ['Website', 'hasiltanpabatas.com']].forEach(([k, v]) => {
+  if (!v) return;
+  const dt = document.createElement('dt'); dt.textContent = k;
+  const dd = document.createElement('dd'); dd.textContent = v;
+  dp.append(dt, dd);
+});
+function isiAtauKosong(el, nilai, label) { if (nilai) el.textContent = nilai; else { el.textContent = ''; el.appendChild(kosong(label)); } }
+DATA.buku.forEach((bk) => {
+  const a = document.createElement('article'); a.className = 'buku rv'; a.id = 'buku-' + bk.id;
+  const sp = document.createElement('div'); sp.className = 'sampul';
+  if (bk.sampul) { const img = document.createElement('img'); img.src = bk.sampul; img.alt = 'Sampul buku ' + bk.judul; img.loading = 'lazy'; sp.appendChild(img); }
+  else { sp.classList.add('kosong-sampul'); const b = document.createElement('b'); b.textContent = bk.judul; const s2 = document.createElement('span'); s2.textContent = bk.penulis; sp.append(b, s2); }
+  const kn = document.createElement('div');
+  const h = document.createElement('h3'); h.textContent = bk.judul;
+  const sub = document.createElement('p'); sub.className = 'sub'; sub.textContent = bk.subjudul;
+  const pn = document.createElement('p'); pn.className = 'penulis'; pn.textContent = 'Penulis: ' + bk.penulis;
+  const dl = document.createElement('dl'); dl.className = 'info';
+  [['Penerbit', 'PT Hasil Tanpa Batas'], ['Tahun terbit', bk.tahun], ['Format', bk.format], ['Jumlah halaman', bk.halaman], ['Ukuran', bk.ukuran], ['ISBN', bk.isbn]].forEach(([k, v]) => {
+    if (!v) return;            // data kosong tidak ditampilkan
+    const dt = document.createElement('dt'); dt.textContent = k;
+    const dd = document.createElement('dd'); dd.textContent = v;
+    dl.append(dt, dd);
+  });
+  const bagian = [];
+  if (bk.harga) { const hg = document.createElement('p'); hg.className = 'harga'; hg.textContent = bk.harga; bagian.push(hg); }
+  if (bk.sinopsis) {
+    const h4a = document.createElement('h4'); h4a.textContent = 'Sinopsis';
+    const sin = document.createElement('p'); sin.className = 'muted'; sin.textContent = bk.sinopsis; bagian.push(h4a, sin);
+  }
+  if (bk.isi.length) {
+    const h4b = document.createElement('h4'); h4b.textContent = 'Ringkasan isi';
+    const ol = document.createElement('ol');
+    bk.isi.forEach((t) => { const li = document.createElement('li'); li.textContent = t; ol.appendChild(li); });
+    bagian.push(h4b, ol);
+  }
+  const kurang = ['harga', 'sinopsis', 'sampul'].filter((k) => !bk[k]).concat(bk.isi.length ? [] : ['isi']);
+  if (kurang.length) console.warn('[PT HTB] Data buku "' + bk.judul + '" belum lengkap:', kurang.join(', '));
+  const acts = document.createElement('div'); acts.className = 'acts';
+  const cta = document.createElement('a'); cta.className = 'btn btn-g'; cta.target = '_blank'; cta.rel = 'noopener';
+  if (bk.linkBeli) { cta.href = bk.linkBeli; cta.textContent = 'Beli buku'; }
+  else if (WA) { cta.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Halo PT Hasil Tanpa Batas, saya ingin memesan buku "' + bk.judul + ': ' + bk.subjudul + '".'); cta.textContent = 'Pesan lewat WhatsApp'; }
+  acts.appendChild(cta);
+  kn.append(h, sub, pn, dl, ...bagian, acts);
+  a.append(sp, kn); $('#katalog').appendChild(a);
 });
 
 /* pembicara */
